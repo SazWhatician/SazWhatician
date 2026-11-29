@@ -2,84 +2,104 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Bespoke Luxury SVGs - Visual Inspection Suite</title>
+  <title>SazWhatician — Noir Carbon &amp; Warm Gold SVG Suite</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      background-color: #0c0207;
-      color: #EADBCE;
-      font-family: 'Playfair Display', Georgia, serif;
+      background: linear-gradient(180deg, #09090B 0%, #121110 100%);
+      color: #FAF7F2;
+      font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
-      padding: 40px 20px;
+      padding: 40px 24px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
+    }
+    .header {
+      width: 100%;
+      max-width: 1120px;
+      border-bottom: 1px solid #272522;
+      padding-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
     h1 {
-      font-size: 28px;
-      letter-spacing: 4px;
-      color: #FFFDF9;
-      text-align: center;
-      margin-bottom: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #D6C7B2;
+      margin: 0;
+      text-transform: uppercase;
     }
-    p.subtitle {
-      font-style: italic;
-      color: #8E9F70;
-      margin-top: 0;
-      margin-bottom: 20px;
+    .meta {
+      font-size: 12px;
+      color: #C9A96E;
+      letter-spacing: 1px;
     }
     .card-container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      gap: 8px;
     }
     .card-title {
-      font-size: 15px;
-      letter-spacing: 2px;
-      color: #D8C5B2;
-      align-self: flex-start;
-      margin-bottom: 10px;
-      border-left: 3px solid #9E2D4C;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: #C9A96E;
       padding-left: 10px;
-      font-weight: 600;
+      border-left: 2px solid #C9A96E;
+      text-transform: uppercase;
     }
     img.svg-card {
       width: 100%;
       height: auto;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      display: block;
+      border-radius: 18px;
     }
   </style>
 </head>
 <body>
-  <h1>ATELIER SASWAT MOHANTY · INSPECTION SUITE</h1>
-  <p class="subtitle">Live Telemetry HUD &amp; Compact Flagship Initiatives</p>
+  <div class="header">
+    <h1>SazWhatician · Visual Inspection Suite</h1>
+    <span class="meta">NOIR CARBON &amp; WARM GOLD</span>
+  </div>
 
   <div class="card-container">
-    <div class="card-title">00 · HERO BANNER (DAMNN.PNG LUXURY EDITORIAL)</div>
+    <div class="card-title">00 · Hero Banner (saswat.png + violin.png)</div>
     <img class="svg-card" src="assets/hero-banner.svg" alt="Hero Banner"/>
   </div>
 
   <div class="card-container">
-    <div class="card-title">01 · TELEMETRY HUD (LIVE 574+ CONTRIBUTIONS &amp; 35 REPOSITORIES)</div>
-    <img class="svg-card" src="assets/telemetry-hud.svg" alt="Telemetry HUD"/>
+    <div class="card-title">01 · Technical Skills &amp; Coursework</div>
+    <img class="svg-card" src="assets/skills-matrix.svg" alt="Technical Skills"/>
   </div>
 
   <div class="card-container">
-    <div class="card-title">02 · MISSION 01: DR. DEBUG (COMPACT LUXURY EDITION)</div>
-    <img class="svg-card" src="assets/dr-debug-card.svg" alt="Dr.Debug"/>
+    <div class="card-title">02 · Project 01: Dr Debug</div>
+    <img class="svg-card" src="assets/dr-debug-card.svg" alt="Dr Debug"/>
   </div>
 
   <div class="card-container">
-    <div class="card-title">03 · MISSION 02: POLARIS (COMPACT LUXURY EDITION)</div>
-    <img class="svg-card" src="assets/polaris-card.svg" alt="Polaris"/>
-  </div>
-
-  <div class="card-container">
-    <div class="card-title">04 · MISSION 03: MEDSCAN AI (COMPACT LUXURY EDITION)</div>
+    <div class="card-title">02 · Project 02: MedScan AI</div>
     <img class="svg-card" src="assets/medscan-card.svg" alt="MedScan AI"/>
+  </div>
+
+  <div class="card-container">
+    <div class="card-title">02 · Project 03: Polaris AI</div>
+    <img class="svg-card" src="assets/polaris-card.svg" alt="Polaris AI"/>
+  </div>
+
+  <div class="card-container">
+    <div class="card-title">03 · Leadership &amp; Full-Stack Platforms (Enigma &amp; AEMS)</div>
+    <img class="svg-card" src="assets/enigma-leadership-card.svg" alt="Enigma &amp; AEMS"/>
+  </div>
+
+  <div class="card-container">
+    <div class="card-title">04 · Live GitHub Telemetry</div>
+    <img class="svg-card" src="assets/telemetry-hud.svg" alt="Telemetry HUD"/>
   </div>
 </body>
 </html>

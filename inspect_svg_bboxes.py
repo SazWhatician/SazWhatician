@@ -1,100 +1,94 @@
+"""Verify that every <text> inside every SVG card container <g> fits within its bounding <rect>."""
+
 import xml.etree.ElementTree as ET
-import os
-from PIL import ImageFont
+from svg_engine.theme import measure_text
 
-font_host_sb12 = ImageFont.truetype("fonts/HostGrotesk-SemiBold.ttf", 12)
-font_host_reg11 = ImageFont.truetype("fonts/HostGrotesk-Regular.ttf", 11)
-font_inst_reg14 = ImageFont.truetype("fonts/InstrumentSerif-Regular.ttf", 14)
-font_inst_it14 = ImageFont.truetype("fonts/InstrumentSerif-Italic.ttf", 14)
-font_inst_it20 = ImageFont.truetype("fonts/InstrumentSerif-Italic.ttf", 20)
+SVG_NS = "{http://www.w3.org/2000/svg}"
 
-def get_text_bounds(t):
+FILES = [
+    "assets/hero-banner.svg",
+    "assets/skills-matrix.svg",
+    "assets/dr-debug-card.svg",
+    "assets/medscan-card.svg",
+    "assets/polaris-card.svg",
+    "assets/enigma-leadership-card.svg",
+    "assets/telemetry-hud.svg",
+]
+
+
+def get_text_bounds(t: ET.Element) -> tuple[float, float, float, str]:
     txt = t.text or ""
     f_size = float(t.attrib.get("font-size", 12))
-    f_weight = t.attrib.get("font-weight", "normal")
+    f_weight = t.attrib.get("font-weight", "400")
+    f_style = t.attrib.get("font-style", "normal")
+    ls = float(t.attrib.get("letter-spacing", 0))
     anchor = t.attrib.get("text-anchor", "start")
-    cls = t.attrib.get("class", "")
+    cls = t.attrib.get("class", "font-sans")
     tx = float(t.attrib.get("x", 0))
 
-    if "host-grotesk" in cls:
-        if f_weight in ["600", "700", "bold"]:
-            font = font_host_sb12
-        else:
-            font = font_host_reg11
-    else:
-        if "italic" in cls or t.attrib.get("font-style") == "italic":
-            font = font_inst_it20 if f_size >= 18 else font_inst_it14
-        else:
-            font = font_inst_reg14
-
-
-    bb = font.getbbox(txt)
-    w = bb[2] - bb[0]
-
+    w = measure_text(txt, cls, f_size, weight=f_weight, style=f_style, letter_spacing=ls)
     if anchor == "middle":
-        left = tx - w / 2.0
-        right = tx + w / 2.0
+        left, right = tx - w / 2.0, tx + w / 2.0
     elif anchor == "end":
-        left = tx - w
-        right = tx
-    else: # start
-        left = tx
-        right = tx + w
-
+        left, right = tx - w, tx
+    else:
+        left, right = tx, tx + w
     return left, right, w, txt
 
-def inspect_svg(svg_file):
+
+def inspect_svg(svg_file: str) -> list[str]:
     tree = ET.parse(svg_file)
     root = tree.getroot()
     viewbox = root.attrib.get("viewBox", "0 0 1000 400").split()
-    card_w = float(viewbox[2])
-    card_h = float(viewbox[3])
+    card_w, card_h = float(viewbox[2]), float(viewbox[3])
 
-    errors = []
-    print(f"\n[INSPECTING] {svg_file} (Canvas: {card_w}x{card_h})")
+    errors: list[str] = []
+    print(f"\n[INSPECTING] {svg_file} ({card_w:.0f}x{card_h:.0f})")
 
-    for g in root.iter("{http://www.w3.org/2000/svg}g"):
-        rect = g.find("{http://www.w3.org/2000/svg}rect")
-        texts = g.findall("{http://www.w3.org/2000/svg}text")
-        
-        if rect is not None and len(texts) > 0:
-            rx = float(rect.attrib.get("x", 0))
-            rw = float(rect.attrib.get("width", 0))
-            rect_left = rx
-            rect_right = rx + rw
+    for g in root.iter(f"{SVG_NS}g"):
+        rect = g.find(f"{SVG_NS}rect")
+        texts = g.findall(f"{SVG_NS}text")
+        if rect is None or not texts:
+            continue
 
-            for t in texts:
-                t_left, t_right, t_w, txt = get_text_bounds(t)
-                
-                # Check containment
-                left_overflow = rect_left - t_left
-                right_overflow = t_right - rect_right
+        rx = float(rect.attrib.get("x", 0))
+        rw = float(rect.attrib.get("width", 0))
+        rect_left, rect_right = rx, rx + rw
+        circles = g.findall(f"{SVG_NS}circle")
 
-                if left_overflow > 0.5 or right_overflow > 0.5:
-                    err = f"OVERFLOW: '{txt}' (span: {t_left:.1f}..{t_right:.1f} vs rect: {rect_left:.1f}..{rect_right:.1f}, over by {max(left_overflow, right_overflow):.1f}px)"
+        for t in texts:
+            t_left, t_right, _, txt = get_text_bounds(t)
+            if not txt.strip():
+                continue
+            left_ov = rect_left - t_left
+            right_ov = t_right - rect_right
+            if left_ov > 0.5 or right_ov > 0.5:
+                err = (
+                    f"OVERFLOW: '{txt}' (span {t_left:.1f}..{t_right:.1f} "
+                    f"vs rect {rect_left:.1f}..{rect_right:.1f}, by {max(left_ov, right_ov):.1f}px)"
+                )
+                errors.append(err)
+                print(f"  [X] {err}")
+
+            # Also verify same-row status dots do not collide with text
+            ty = float(t.attrib.get("y", 0))
+            for c in circles:
+                cy = float(c.attrib.get("cy", 0))
+                cx = float(c.attrib.get("cx", 0))
+                cr = float(c.attrib.get("r", 0))
+                if abs(cy - (ty - 4)) < 12 and cx < t_left and (t_left - (cx + cr)) < 4.0:
+                    err = f"DOT COLLISION: '{txt}' left={t_left:.1f} too close to circle right={cx + cr:.1f}"
                     errors.append(err)
                     print(f"  [X] {err}")
-                else:
-                    pad_l = t_left - rect_left
-                    pad_r = rect_right - t_right
-                    # print(f"  [OK] '{txt[:20]}' in [{rect_left:.0f}..{rect_right:.0f}] (pads: L={pad_l:.1f}, R={pad_r:.1f})")
 
     if not errors:
-        print(f"  --> ALL TEXT CONTAINED IN {svg_file}! (0 errors)")
+        print(f"  [OK] 0 text bounding violations")
     return errors
 
+
 if __name__ == "__main__":
-    files = [
-        "assets/hero-banner.svg",
-        "assets/telemetry-hud.svg",
-        "assets/dr-debug-card.svg",
-        "assets/polaris-card.svg",
-        "assets/medscan-card.svg",
-        "assets/ethos-card.svg"
-    ]
-    total_errs = 0
-    for f in files:
-        errs = inspect_svg(f)
-        total_errs += len(errs)
-    
-    print(f"\nTOTAL VIOLATIONS FOUND: {total_errs}")
+    total = 0
+    for f in FILES:
+        total += len(inspect_svg(f))
+    print(f"\nTOTAL VIOLATIONS: {total}")
+    raise SystemExit(1 if total else 0)
