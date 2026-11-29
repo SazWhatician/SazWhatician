@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero-banner.svg" alt="Saswat Kumar Mohanty — AI/ML Developer, Web-Developer & Agentic AI" width="100%"/>
+  <img src="./assets/hero-banner.svg" alt="Saswat Kumar Mohanty — Web Developer, AI/ML Developer & Agentic System Designer" width="100%"/>
 </p>
 
 <p align="center">
@@ -11,6 +11,10 @@
 </p>
 
 <br/>
+
+<p align="center">
+  <img src="./assets/telemetry-hud.svg" alt="Live GitHub Telemetry" width="100%"/>
+</p>
 
 <p align="center">
   <img src="./assets/skills-matrix.svg" alt="Technical Skills & Core Coursework" width="100%"/>
@@ -36,8 +40,4 @@
 
 <p align="center">
   <img src="./assets/enigma-leadership-card.svg" alt="Campus Leadership & Full-Stack Systems — Enigma Coding Club, VSSUT" width="100%"/>
-</p>
-
-<p align="center">
-  <img src="./assets/telemetry-hud.svg" alt="Live GitHub Telemetry" width="100%"/>
 </p>
