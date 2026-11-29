@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Saswat Kumar Mohanty — AI/ML Developer, Web-Developer &amp; Agentic AI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Saswat Kumar Mohanty — Web Developer, AI/ML Developer &amp; Agentic System Designer">
   <defs>
     <linearGradient id="heroCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09090B">
@@ -159,7 +159,7 @@
 
     <text x="0" y="76" class="font-serif-italic" font-size="62" fill="url(#heroChampagneGrad)" filter="url(#heroGoldGlow)" letter-spacing="0.6">Saswat Kumar Mohanty</text>
 
-    <text x="2" y="106" class="font-sans" font-size="14.5" font-weight="500" fill="#D6C7B2" letter-spacing="0.4">AI/ML Developer  ·  Web-Developer  ·  Agentic AI</text>
+    <text x="2" y="106" class="font-sans" font-size="14.5" font-weight="500" fill="#D6C7B2" letter-spacing="0.4">Web Developer  ·  AI/ML Developer  ·  Agentic System Designer</text>
 
     <!-- Animated Gold Divider & Traveling Signal Bead -->
     <g transform="translate(0, 128)">
