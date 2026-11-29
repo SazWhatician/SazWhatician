@@ -21,7 +21,7 @@ def build_hero_banner() -> str:
     # Assert all hero copy fits strictly within left column (582px)
     eyebrow = "VSSUT BURLA · B.TECH CSE · CGPA 8.47/10"
     name = "Saswat Kumar Mohanty"
-    role = "AI/ML Developer  ·  Web-Developer  ·  Agentic AI"
+    role = "Web Developer  ·  AI/ML Developer  ·  Agentic System Designer"
     coursework = "CORE: DS & Algo · DBMS · OOP · Stats & Prob · Data Mining · AI/ML · OS"
     contact = "Odisha, India  ·  saswatmohanty029@gmail.com  ·  github.com/SazWhatician"
 
@@ -137,7 +137,7 @@ def build_hero_banner() -> str:
     return svg_shell(
         1200,
         390,
-        "Saswat Kumar Mohanty — AI/ML Developer, Web-Developer & Agentic AI",
+        "Saswat Kumar Mohanty — Web Developer, AI/ML Developer & Agentic System Designer",
         defs_extra=defs_extra,
         body=body,
         rx=22,
@@ -182,7 +182,7 @@ def build_skills_matrix() -> str:
 
     body = f"""
   <!-- Header -->
-  <text x="42" y="44" class="font-mono" font-size="10.5" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">01 // TECHNICAL SKILLS &amp; ARCHITECTURE</text>
+  <text x="42" y="44" class="font-mono" font-size="10.5" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">02 // TECHNICAL SKILLS &amp; COURSEWORK</text>
   <text x="1038" y="44" text-anchor="end" class="font-mono" font-size="10" fill="{p['text_muted']}" letter-spacing="1.5">VSSUT BURLA · CSE CORE</text>
   <line x1="42" y1="58" x2="1038" y2="58" stroke="url(#skFadeHairline)" stroke-width="0.8"/>
 
@@ -550,7 +550,7 @@ def build_enigma_leadership_card() -> str:
 
   <!-- RIGHT DUAL PANELS (X=258, Y=26, W=790) -->
   <g transform="translate(258, 26)">
-    <text x="0" y="12" class="font-mono" font-size="10" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">03 // CAMPUS LEADERSHIP &amp; FULL-STACK BUILDS</text>
+    <text x="0" y="12" class="font-mono" font-size="10" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">04 // CAMPUS LEADERSHIP &amp; FULL-STACK BUILDS</text>
     <line x1="0" y1="24" x2="790" y2="24" stroke="url(#engFadeHairline)" stroke-width="0.8"/>
 
     <!-- Card 1: Enigma Website & DevTalk -->
@@ -661,7 +661,7 @@ def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
 
     body = f"""
   <!-- Header -->
-  <text x="40" y="42" class="font-mono" font-size="10.5" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">04 // LIVE GITHUB TELEMETRY</text>
+  <text x="40" y="42" class="font-mono" font-size="10.5" font-weight="600" fill="{p['accent']}" letter-spacing="2.2">01 // LIVE GITHUB TELEMETRY</text>
   <text x="960" y="42" text-anchor="end" class="font-mono" font-size="10" fill="{p['text_muted']}" letter-spacing="1.4">@SAZWHATICIAN · SYNCED VIA ACTIONS</text>
   <line x1="40" y1="54" x2="960" y2="54" stroke="url(#telFadeHairline)" stroke-width="0.8"/>
 
