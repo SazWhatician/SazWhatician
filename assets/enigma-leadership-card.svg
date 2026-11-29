@@ -175,7 +175,7 @@
 
   <!-- RIGHT DUAL PANELS (X=258, Y=26, W=790) -->
   <g transform="translate(258, 26)">
-    <text x="0" y="12" class="font-mono" font-size="10" font-weight="600" fill="#C9A96E" letter-spacing="2.2">03 // CAMPUS LEADERSHIP &amp; FULL-STACK BUILDS</text>
+    <text x="0" y="12" class="font-mono" font-size="10" font-weight="600" fill="#C9A96E" letter-spacing="2.2">04 // CAMPUS LEADERSHIP &amp; FULL-STACK BUILDS</text>
     <line x1="0" y1="24" x2="790" y2="24" stroke="url(#engFadeHairline)" stroke-width="0.8"/>
 
     <!-- Card 1: Enigma Website & DevTalk -->
