@@ -590,7 +590,7 @@ def build_enigma_leadership_card() -> str:
     )
 
 
-def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
+def generate_telemetry_hud(contribs: int = 1042, repos: int = 39) -> str:
     """1000x290 live animated telemetry HUD synced automatically via update_stats.py."""
     p = PALETTE
     contrib_str = str(contribs)
@@ -599,14 +599,18 @@ def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
     def make_card_reels(num_str: str, prefix: str):
         clips, styles, groups = [], [], []
         x_start = 32
-        w_box = 50
-        step = 54
+        if len(num_str) <= 3:
+            w_box, step = 50, 54
+        elif len(num_str) == 4:
+            w_box, step = 42, 44
+        else:
+            w_box, step = 36, 38
         row_h = 96
         for i, ch in enumerate(num_str):
             d = int(ch)
             cid = f"{prefix}{i+1}"
             bx = x_start + i * step
-            cx = bx + 25
+            cx = bx + w_box / 2.0
             clips.append(f'<clipPath id="clip_{cid}"><rect x="{bx}" y="66" width="{w_box}" height="70"/></clipPath>')
             if d == 0:
                 digits = ["9", "8", "7", "6", "5", "4", "3", "2", "1", "0", "0"]
@@ -621,7 +625,7 @@ def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
             cls = f"roll_{cid}"
             styles.append(f"    .{cls} {{ animation-name: {kf}; animation-duration: {dur:.1f}s; animation-delay: {delay:.2f}s; }}")
             styles.append(f"    @keyframes {kf} {{ from {{ transform: translateY(0); }} to {{ transform: translateY({dy}px); }} }}")
-            tspans = "\n".join([f'        <text x="{cx}" y="{128 + k * row_h}">{dg}</text>' for k, dg in enumerate(digits)])
+            tspans = "\n".join([f'        <text x="{cx:.1f}" y="{128 + k * row_h}">{dg}</text>' for k, dg in enumerate(digits)])
             groups.append(
                 f"""    <g clip-path="url(#clip_{cid})">
       <g class="reel {cls} font-serif" font-size="70" fill="url(#telChampagneGrad)" text-anchor="middle">
@@ -629,11 +633,13 @@ def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
       </g>
     </g>"""
             )
-        return clips, styles, groups
+        end_x = x_start + len(num_str) * step
+        return clips, styles, groups, end_x
 
-    c_clips, c_styles, c_groups = make_card_reels(contrib_str, "CommitC")
-    r_clips, r_styles, r_groups = make_card_reels(repo_str, "RepoR")
-    plus_x = 32 + len(contrib_str) * 54 + 4
+    c_clips, c_styles, c_groups, c_end_x = make_card_reels(contrib_str, "CommitC")
+    r_clips, r_styles, r_groups, _ = make_card_reels(repo_str, "RepoR")
+    plus_x = c_end_x + 2
+    contribs_fmt = f"{contribs:,}"
 
     defs_extra = f"""
     <linearGradient id="telBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -696,7 +702,7 @@ def generate_telemetry_hud(contribs: int = 574, repos: int = 35) -> str:
     <rect x="32" y="148" width="380" height="2" rx="1" fill="{p['border']}"/>
     <rect class="bar-grow" x="32" y="148" width="380" height="2" rx="1" fill="url(#telBarGrad)"/>
     <text x="32" y="170" class="font-sans" font-size="11" fill="{p['text_muted']}">Cumulative commits, PRs &amp; code reviews</text>
-    <text x="412" y="170" text-anchor="end" class="font-mono" font-size="10.5" font-weight="600" fill="{p['text_primary']}">{contribs}+ Logged</text>
+    <text x="412" y="170" text-anchor="end" class="font-mono" font-size="10.5" font-weight="600" fill="{p['text_primary']}">{contribs_fmt}+ Logged</text>
   </g>
 
   <!-- RIGHT CARD: PUBLIC REPOSITORIES -->

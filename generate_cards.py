@@ -14,7 +14,7 @@ from svg_engine.cards import (
 )
 
 
-def build_all(contribs: int = 574, repos: int = 35) -> None:
+def build_all(contribs: int = 1042, repos: int = 39) -> None:
     os.makedirs("assets", exist_ok=True)
     cards = {
         "assets/hero-banner.svg": build_hero_banner(),
@@ -35,4 +35,4 @@ def build_all(contribs: int = 574, repos: int = 35) -> None:
 
 
 if __name__ == "__main__":
-    build_all(574, 35)
+    build_all(1042, 39)
